@@ -63,15 +63,6 @@ class Branch(with_metaclass(BranchType, Leaf)):
             return resource_class(name, self)
         return self.__load__(path)
 
-    def __load__(self, path):
-        """Dynamic resource loader for custom Branch classes.
-
-        This method should either raise a KeyError or return an instantiated
-        resource class. This can be achieved with the _child() method or manual
-        instantiation. The response will be cached by __getitem__().
-        """
-        raise KeyError(path)
-
     def _child(self, *args, **attrs):
         """Returns a newly instantiated child resource.
 
