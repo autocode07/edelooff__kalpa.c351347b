@@ -58,10 +58,35 @@ class Branch(with_metaclass(BranchType, Leaf)):
         A final attempt to load a resource is made by calling out to __load__.
         If this succeeds, the result is cached and returned.
         """
-        if self._SUBPATHS is not None and path in self._SUBPATHS:
-            resource_class, name = self._SUBPATHS[path]
-            return resource_class(name, self)
-        return self.__load__(path)
+        # First, check if the path is already cached
+        if hasattr(self, '_cache') and path in self._cache:
+            return self._cache[path]
+    
+        # Initialize cache if it doesn't exist
+        if not hasattr(self, '_cache'):
+            self._cache = {}
+    
+        # Check for statically attached resources
+        if hasattr(self, '_static') and path in self._static:
+            # Instantiate the static resource
+            static_resource = self._static[path]
+            if callable(static_resource):
+                resource = static_resource()
+            else:
+                resource = static_resource
+            # Cache and return
+            self._cache[path] = resource
+            return resource
+    
+        # Final attempt: try to load the resource dynamically
+        try:
+            resource = self.__load__(path)
+            # Cache the loaded resource
+            self._cache[path] = resource
+            return resource
+        except (AttributeError, KeyError, TypeError):
+            # If __load__ doesn't exist or fails, raise KeyError
+            raise KeyError(f"Resource '{path}' not found")
 
     def __load__(self, path):
         """Dynamic resource loader for custom Branch classes.
