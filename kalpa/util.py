@@ -28,8 +28,6 @@ def memoize(wrapped):
         except AttributeError:
             cache = {}
             setattr(inst, cache_name, cache)
-        if item not in cache:
-            cache[item] = wrapped(inst, item)
         return cache[item]
     return functools.update_wrapper(decorator, wrapped)
 
