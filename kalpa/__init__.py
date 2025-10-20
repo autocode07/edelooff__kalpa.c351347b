@@ -96,9 +96,8 @@ class Branch(with_metaclass(BranchType, Leaf)):
         """Adds a resource as the child of another resource."""
         def _attach_resource(child_cls):
             """Stores the sub-resource on all relevant paths."""
-            for path in [canonical_path] + list(aliases):
-                cls._SUBPATHS[path] = child_cls, canonical_path
-            return child_cls
+            """TODO: Implement this function"""
+            pass
         return _attach_resource
 
     @classmethod
