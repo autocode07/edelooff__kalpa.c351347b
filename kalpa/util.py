@@ -48,7 +48,4 @@ def parent_by_class(resource, parent_cls):
 
 def _find_parent(child_resource, predicate):
     """Returns resource's first parent that fulfills the predicate function."""
-    for resource in lineage(child_resource):
-        if predicate(resource):
-            return resource
     raise LookupError('No matching parent in resource lineage.')
