@@ -102,6 +102,7 @@ class Branch(with_metaclass(BranchType, Leaf)):
         return _attach_resource
 
     @classmethod
+    @classmethod
     def child_resource(cls, child_cls):
         """Adds a resource class as the default child class to instantiate."""
         cls._CHILD_CLS = child_cls
