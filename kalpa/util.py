@@ -23,11 +23,6 @@ def memoize(wrapped):
     cache_name = wrapped.__name__.rstrip('_') + '__cache'
 
     def decorator(inst, item):
-        try:
-            cache = getattr(inst, cache_name)
-        except AttributeError:
-            cache = {}
-            setattr(inst, cache_name, cache)
         if item not in cache:
             cache[item] = wrapped(inst, item)
         return cache[item]
