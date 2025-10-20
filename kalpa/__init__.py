@@ -33,7 +33,7 @@ class Leaf(object):
 
     def __repr__(self):
         """Returns a simple resources representation."""
-        return '<{}>'.format(type(self).__name__)
+        return '<{} {!r}>'.format(self.__class__.__name__, self.__name__)
 
 
 class BranchType(type):
